@@ -2,5 +2,4 @@ kind,source,records,fresh,stale_or_unknown
 landslide,sifor,3,0,3
 flood,sifor,2,0,2
 road_incident,sifor,5,0,5
-weather,ipma,2,2,0
-earthquake,emsc,75,75,0
+earthquake,emsc,79,79,0

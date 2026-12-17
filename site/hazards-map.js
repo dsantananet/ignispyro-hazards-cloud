@@ -1370,13 +1370,18 @@ function select(lat, lng, { accuracy = null, zoom = 14 } = {}) {
 function render() {
   points.clearLayers();
   const now = Date.now(), enabled = new Set([...document.querySelectorAll("[data-kind]:checked")].map((e) => e.dataset.kind));
-  let visible = 0, old = 0;
+  const freshness = $("hazards-freshness")?.value ?? "all";
+  let visible = 0, old = 0, hidden = 0;
   for (const f of dataset.features) {
     const p = f.properties;
     if (!enabled.has(p.kind)) continue;
     const [lon, lat] = f.geometry.coordinates;
     if (!coordinates(lon, lat)) continue;
     const fresh = sourceFresh(f, now);
+    if (freshness === "fresh" && !fresh || freshness === "older" && fresh) {
+      hidden++;
+      continue;
+    }
     if (!fresh) old++;
     const color = fresh ? p.kind === "weather" ? { yellow: "#f3ce48", orange: "#f28a34", red: "#e44c55" }[p.state] || "#aaa" : colors[p.kind] : "#8a979f";
     const point = L.circleMarker([lat, lon], { radius: p.kind === "fire" ? 8 : 6, color: "#102733", weight: 1, fillColor: color, fillOpacity: 0.9 });
@@ -1409,7 +1414,7 @@ function render() {
     }
     visible++;
   }
-  $("hazards-count").textContent = `${visible} registos representados \xB7 ${old} com atualiza\xE7\xE3o antiga ou desconhecida. Sem dados n\xE3o significa aus\xEAncia de perigo.`;
+  $("hazards-count").textContent = `${visible} registos representados \xB7 ${old} com atualiza\xE7\xE3o antiga ou desconhecida. ${hidden ? ` ${hidden} ocultados pelo filtro de atualidade.` : ""} Sem dados n\xE3o significa aus\xEAncia de perigo.`;
   $("source-status").replaceChildren();
   for (const s of dataset.metadata?.sources ?? []) {
     const ff = dataset.features.filter((f) => f.properties.source === s.id), fresh = ff.filter((f) => sourceFresh(f)).length;
@@ -1433,6 +1438,7 @@ async function refresh() {
   }
 }
 for (const checkbox of document.querySelectorAll("[data-kind]")) checkbox.onchange = render;
+$("hazards-freshness")?.addEventListener("change", render);
 $("screen-radius").onchange = screen;
 $("refresh-hazards").onclick = refresh;
 map.on("click", (event) => {

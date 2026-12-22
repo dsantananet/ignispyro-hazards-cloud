@@ -1,4 +1,4 @@
 source,status,records,rejected,encoding_loss,fresh,stale_or_unknown
-sifor,ok,14,0,0,14,0
+sifor,ok,17,0,0,17,0
 ipma,ok,0,0,0,0,0
-emsc,ok,58,0,0,58,0
+emsc,ok,61,0,0,61,0

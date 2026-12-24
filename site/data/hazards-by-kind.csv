@@ -1,5 +1,7 @@
 kind,source,records,fresh,stale_or_unknown
 landslide,sifor,2,2,0
 flood,sifor,1,1,0
-road_incident,sifor,7,7,0
-earthquake,emsc,62,62,0
+road_incident,sifor,5,5,0
+obstruction,sifor,1,1,0
+weather,ipma,1,1,0
+earthquake,emsc,64,64,0

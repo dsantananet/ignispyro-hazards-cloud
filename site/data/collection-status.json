@@ -1,1 +1,6 @@
-{"attempted_at": "2027-01-01T20:04:26.190479Z", "status": "retrieved", "snapshot_preserved": false}
+{
+  "attempted_at": "2027-01-02T01:19:12.694806+00:00",
+  "status": "retrieval_failed",
+  "error_type": "URLError",
+  "snapshot_preserved": true
+}
